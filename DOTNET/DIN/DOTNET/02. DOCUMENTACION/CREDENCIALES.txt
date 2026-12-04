@@ -1,0 +1,14 @@
+User: P000000001
+Password: Admin123
+
+Usuarios de acceso (XEUSU_LOGIN, equivalentes al código de persona):
+- jchango  (P000000001, ADMIN)    Password: Admin123
+- mperez   (P000000002, USUARIO)  Password: User1234
+- cgomez   (P000000003, USUARIO)  Password: Bloqueado1
+- cpepa    (P000000004, USUARIO)  Password: Cerda2024
+
+Nota: los usuarios de acceso se generan con las iniciales de los nombres +
+primer apellido (Ej.: JOSUE CHANGO -> jchango). El login acepta el usuario
+generado o el código de persona clásico (PEPER_CODIGO). Si se ejecuta el
+script 11_login_usuarios_sqlserver.sql en otra base, los usuarios de las
+cuentas ya existentes se generan automáticamente.

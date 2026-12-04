@@ -1,0 +1,38 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\josue\\Documents\\GITHUB\\SIDH_GR02\\DOTNET\\ASIG_USUARIOS\\01. APLICATIVO\\ASIGNAR_DOTNET_SQL_GR02\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3BC08CD9-F037-4C13-856F-561D9D6F01A7}|WebConMVCDotnet\\WebConMVCDotnet.csproj|C:\\Users\\josue\\Documents\\GITHUB\\SIDH_GR02\\DOTNET\\ASIG_USUARIOS\\01. APLICATIVO\\ASIGNAR_DOTNET_SQL_GR02\\webconmvcdotnet\\views\\asignarperfil\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3BC08CD9-F037-4C13-856F-561D9D6F01A7}|WebConMVCDotnet\\WebConMVCDotnet.csproj|solutionrelative:webconmvcdotnet\\views\\asignarperfil\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\josue\\Documents\\GITHUB\\SIDH_GR02\\DOTNET\\ASIG_USUARIOS\\01. APLICATIVO\\ASIGNAR_DOTNET_SQL_GR02\\WebConMVCDotnet\\Views\\AsignarPerfil\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebConMVCDotnet\\Views\\AsignarPerfil\\Index.cshtml",
+              "ToolTip": "C:\\Users\\josue\\Documents\\GITHUB\\SIDH_GR02\\DOTNET\\ASIG_USUARIOS\\01. APLICATIVO\\ASIGNAR_DOTNET_SQL_GR02\\WebConMVCDotnet\\Views\\AsignarPerfil\\Index.cshtml",
+              "RelativeToolTip": "WebConMVCDotnet\\Views\\AsignarPerfil\\Index.cshtml",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAH4AAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-11-30T13:15:57.341Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
