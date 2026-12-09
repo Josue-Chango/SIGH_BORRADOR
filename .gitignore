@@ -1,1 +1,62 @@
+# ============================================
+# SIGH - Archivos generados / no versionados
+# ============================================
+
+# ---------- Visual Studio / .NET ----------
+# Paquetes NuGet (se restauran con NuGet restore / compilación)
+packages/
+*.nupkg
+# Salida de compilación
+[Bb]in/
+[Oo]bj/
+# Caché local de Visual Studio
+.vs/
+# Archivos de usuario y configuración local
+*.user
+*.suo
+*.csproj.user
+*.vbproj.user
+*.sln.docstates
+*.pdb
+*.cache
+# Resultados de publicación
+PublishProfiles/
+*.pubxml
+!**/PublishProfiles/*.pubxml
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# ---------- Java / Maven / NetBeans ----------
+target/
+dist/
+build/
+nbproject/private/
+nbbuild/
+nbdist/
+.nb-gradle/
+# Reportes de pruebas
+surefire-reports/
+
+# ---------- IDEs genéricos ----------
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# ---------- Sistema operativo ----------
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ---------- Archivos temporales de Office ----------
+~$*.docx
+~$*.pptx
+~$*.xlsx
+
+# ---------- Respaldos comprimidos (opcional) ----------
+# Si además quieres excluir los .rar del repo, descomenta la línea siguiente:
+# *.rar
+
+# Respaldos comprimidos
 *.rar
