@@ -1,0 +1,8 @@
+@model LOGIN_CONMVC_DOTNET_MONGODB_GR02.Models.DatosEncuesta
+@{ ViewBag.Title = "Resultado del formulario"; }
+<header class="encabezado"><h1 class="titulo">Formulario realizado con MVC</h1></header>
+<main class="login-card"><h2>Datos personales</h2><p>@Model.Nombre @Model.Apellido</p><h3>Lenguajes de programación</h3><ul>
+@foreach (var lenguaje in Model.ProgLeng ?? new[] { "No seleccionó lenguajes" }) { <li>@lenguaje</li> }
+</ul>
+@if (!string.IsNullOrWhiteSpace(Model.Foto) && System.IO.File.Exists(Server.MapPath("~/resource/" + Model.Foto))) { <img src="@Url.Content("~/resource/" + Model.Foto)" alt="Imagen seleccionada" style="max-width:100%" /> }
+@Html.ActionLink("Volver al formulario", "Index")</main>

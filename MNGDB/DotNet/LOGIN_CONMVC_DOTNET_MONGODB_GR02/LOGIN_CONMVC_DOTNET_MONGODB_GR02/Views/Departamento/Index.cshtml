@@ -1,0 +1,26 @@
+@model LOGIN_CONMVC_DOTNET_MONGODB_GR02.Models.DepartamentoPagina
+@{ ViewBag.Title = "Departamentos"; }
+<header class="encabezado"><h1 class="titulo">Gestión de Departamentos</h1>@Html.ActionLink("Volver al inicio", "Index", "Bienvenida")</header>
+<main class="dashboard"><section class="info-card">
+<h2>@(string.IsNullOrEmpty(Model.CodigoOriginal) ? "Nuevo departamento" : "Editar departamento")</h2>
+@Html.ValidationSummary(false, "", new { @class = "alerta-error", role = "alert" })
+@if (TempData["Exito"] != null) { <p class="alerta-exito" role="status">@TempData["Exito"]</p> }
+@using (Html.BeginForm("Guardar", "Departamento", FormMethod.Post)) {
+    @Html.AntiForgeryToken() @Html.HiddenFor(m => m.CodigoOriginal)
+    <label for="Formulario_CodigoDepart">Código</label>
+    @Html.TextBoxFor(m => m.Formulario.CodigoDepart, new { required = "required", minlength = 3, maxlength = 3 })
+    <label for="Formulario_DescriDeparta">Descripción</label>
+    @Html.TextBoxFor(m => m.Formulario.DescriDeparta, new { required = "required", maxlength = 50 })
+    <button type="submit" class="btn-login">Guardar</button> @Html.ActionLink("Cancelar / Nuevo", "Index")
+}
+</section><section class="info-card"><h2>Departamentos registrados</h2><div style="overflow-x:auto"><table><thead><tr><th>Código</th><th>Descripción</th><th>Acciones</th></tr></thead><tbody>
+@foreach (var d in Model.Departamentos) {
+<tr><td>@d.CodigoDepart</td><td>@d.DescriDeparta</td><td>
+@Html.ActionLink("Editar", "Index", new { codigo = d.CodigoDepart })
+@using (Html.BeginForm("Eliminar", "Departamento", FormMethod.Post, new { onsubmit = "return confirm('¿Eliminar el departamento?');" })) {
+    @Html.AntiForgeryToken()<input type="hidden" name="codigo" value="@d.CodigoDepart" /><button type="submit">Eliminar</button>
+}
+</td></tr>
+}
+@if (Model.Departamentos.Count == 0) { <tr><td colspan="3">No hay departamentos para mostrar.</td></tr> }
+</tbody></table></div></section></main>

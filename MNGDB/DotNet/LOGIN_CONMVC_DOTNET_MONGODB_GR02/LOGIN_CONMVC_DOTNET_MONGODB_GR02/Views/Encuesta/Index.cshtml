@@ -1,0 +1,15 @@
+@model LOGIN_CONMVC_DOTNET_MONGODB_GR02.Models.DatosEncuesta
+@{ ViewBag.Title = "Formulario MVC"; }
+<main class="login-page"><section class="login-card"><h1>Formulario MVC</h1>
+@Html.ValidationSummary()
+@using (Html.BeginForm("Resultado", "Encuesta", FormMethod.Post)) {
+@Html.AntiForgeryToken()
+<label for="Nombre">Nombres</label>@Html.TextBoxFor(m => m.Nombre, new { required = "required", maxlength = 100 })
+<label for="Apellido">Apellidos</label>@Html.TextBoxFor(m => m.Apellido, new { required = "required", maxlength = 100 })
+<fieldset><legend>Lenguajes de programación</legend>
+@foreach (var lenguaje in new[] { "Java", "C#", "Python", "JavaScript" }) { <label><input type="checkbox" name="ProgLeng" value="@lenguaje" checked="@(Model.ProgLeng != null && System.Array.IndexOf(Model.ProgLeng, lenguaje) >= 0)" />@lenguaje</label> }
+</fieldset><label for="Foto">Imagen disponible</label><select id="Foto" name="Foto"><option value="">Sin imagen</option>
+@foreach (var archivo in System.IO.Directory.GetFiles(Server.MapPath("~/resource"))) { var nombre = System.IO.Path.GetFileName(archivo); <option value="@nombre">@nombre</option> }
+</select><button class="btn-login" type="submit">Ver resultados</button>
+}
+@Html.ActionLink("Volver al inicio", "Index", "Bienvenida")</section></main>
