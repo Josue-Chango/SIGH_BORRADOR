@@ -1,26 +1,99 @@
 @model LOGIN_CONMVC_DOTNET_MONGODB_GR02.Models.DepartamentoPagina
-@{ ViewBag.Title = "Departamentos"; }
-<header class="encabezado"><h1 class="titulo">Gestión de Departamentos</h1>@Html.ActionLink("Volver al inicio", "Index", "Bienvenida")</header>
-<main class="dashboard"><section class="info-card">
-<h2>@(string.IsNullOrEmpty(Model.CodigoOriginal) ? "Nuevo departamento" : "Editar departamento")</h2>
-@Html.ValidationSummary(false, "", new { @class = "alerta-error", role = "alert" })
-@if (TempData["Exito"] != null) { <p class="alerta-exito" role="status">@TempData["Exito"]</p> }
-@using (Html.BeginForm("Guardar", "Departamento", FormMethod.Post)) {
-    @Html.AntiForgeryToken() @Html.HiddenFor(m => m.CodigoOriginal)
-    <label for="Formulario_CodigoDepart">Código</label>
-    @Html.TextBoxFor(m => m.Formulario.CodigoDepart, new { required = "required", minlength = 3, maxlength = 3 })
-    <label for="Formulario_DescriDeparta">Descripción</label>
-    @Html.TextBoxFor(m => m.Formulario.DescriDeparta, new { required = "required", maxlength = 50 })
-    <button type="submit" class="btn-login">Guardar</button> @Html.ActionLink("Cancelar / Nuevo", "Index")
+@{
+    ViewBag.Title = "Departamentos";
+    var modoEdicion = !string.IsNullOrEmpty(Model.CodigoOriginal);
 }
-</section><section class="info-card"><h2>Departamentos registrados</h2><div style="overflow-x:auto"><table><thead><tr><th>Código</th><th>Descripción</th><th>Acciones</th></tr></thead><tbody>
-@foreach (var d in Model.Departamentos) {
-<tr><td>@d.CodigoDepart</td><td>@d.DescriDeparta</td><td>
-@Html.ActionLink("Editar", "Index", new { codigo = d.CodigoDepart })
-@using (Html.BeginForm("Eliminar", "Departamento", FormMethod.Post, new { onsubmit = "return confirm('¿Eliminar el departamento?');" })) {
-    @Html.AntiForgeryToken()<input type="hidden" name="codigo" value="@d.CodigoDepart" /><button type="submit">Eliminar</button>
-}
-</td></tr>
-}
-@if (Model.Departamentos.Count == 0) { <tr><td colspan="3">No hay departamentos para mostrar.</td></tr> }
-</tbody></table></div></section></main>
+<header class="encabezado">
+    <div class="bienvenida">SUBSISTEMA DE PERSONAL</div>
+    <div class="titulo">Gesti&oacute;n de Departamentos</div>
+    <div class="texto">Colecci&oacute;n DEPARTAMENTO (PEDEP_DEPAR) &middot; SIGH</div>
+</header>
+
+<main class="crud-page">
+    @if (TempData["Exito"] != null)
+    {
+        <div class="alerta-exito" role="status">
+            @TempData["Exito"]
+        </div>
+    }
+
+    @Html.ValidationSummary(false, "", new { @class = "alerta-error", role = "alert" })
+
+    <section class="crud-card" aria-labelledby="tituloFormulario">
+        <h2 id="tituloFormulario">@(modoEdicion ? "Editar departamento" : "Nuevo departamento")</h2>
+
+        @using (Html.BeginForm("Guardar", "Departamento", FormMethod.Post, new { @class = "crud-form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(m => m.CodigoOriginal)
+
+            <div class="campo campo-codigo">
+                <label for="Formulario_CodigoDepart">C&oacute;digo</label>
+                @Html.TextBoxFor(m => m.Formulario.CodigoDepart, new { maxlength = 3, minlength = 3, required = "required", placeholder = "Ej.: VEN" })
+                <small class="ayuda-campo">3 caracteres (PEDEP_CODIGO es CHAR(3)).</small>
+            </div>
+
+            <div class="campo">
+                <label for="Formulario_DescriDeparta">Descripci&oacute;n</label>
+                @Html.TextBoxFor(m => m.Formulario.DescriDeparta, new { maxlength = 50, required = "required", placeholder = "Ej.: VENTAS" })
+                <small class="ayuda-campo">M&aacute;ximo 50 caracteres.</small>
+            </div>
+
+            <div class="form-acciones">
+                <button type="submit" class="btn-guardar">
+                    @(modoEdicion ? "Guardar cambios" : "Guardar")
+                </button>
+                @if (modoEdicion)
+                {
+                    <a class="btn-secundario" href="@Url.Action("Index", "Departamento")">Cancelar</a>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="crud-card" aria-labelledby="tituloListado">
+        <h2 id="tituloListado">Departamentos registrados</h2>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>C&oacute;digo</th>
+                        <th>Descripci&oacute;n</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Departamentos == null || Model.Departamentos.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="3" class="tabla-vacia">No hay departamentos registrados.</td>
+                        </tr>
+                    }
+                    else
+                    {
+                        foreach (var dep in Model.Departamentos)
+                        {
+                            <tr>
+                                <td>@dep.CodigoDepart</td>
+                                <td>@dep.DescriDeparta</td>
+                                <td class="celda-acciones">
+                                    @Html.ActionLink("Editar", "Index", new { codigo = dep.CodigoDepart }, new { @class = "btn-editar" })
+
+                                    @using (Html.BeginForm("Eliminar", "Departamento", FormMethod.Post, new { @class = "form-eliminar", onsubmit = "return confirm('¿Eliminar este departamento?');" }))
+                                    {
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="codigo" value="@dep.CodigoDepart" />
+                                        <button type="submit" class="btn-eliminar">Eliminar</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <p class="volver-inicio"><a href="@Url.Action("Index", "Bienvenida")">&larr; Volver al inicio</a></p>
+</main>

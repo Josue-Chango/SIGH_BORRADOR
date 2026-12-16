@@ -1,18 +1,100 @@
 @model LOGIN_CONMVC_DOTNET_MONGODB_GR02.Models.Usuario
-@{ ViewBag.Title = "Bienvenido"; }
-<header class="encabezado"><div class="bienvenida">SESIÓN INICIADA CORRECTAMENTE</div><h1 class="titulo">Bienvenido/a, @Model.NombreCompleto</h1><div class="texto">Subsistema de Seguridad · SIGH</div></header>
+@{
+    ViewBag.Title = "Bienvenido";
+    var persona = Model.Persona;
+    var foto = persona != null ? persona.Foto : null;
+    var tieneFoto = !string.IsNullOrWhiteSpace(foto);
+    var fechaCrea = Model.FechaCrea != null ? Model.FechaCrea.Value.ToString("dd/MM/yyyy HH:mm") : "No registrada";
+    var estado = Model.DescEstado != null ? Model.DescEstado : "SIN ESTADO";
+}
+<header class="encabezado">
+    <div class="bienvenida">SESI&Oacute;N INICIADA CORRECTAMENTE</div>
+    <div class="titulo">Bienvenido/a, @Model.NombreCompleto</div>
+    <div class="texto">Subsistema de Seguridad &middot; SIGH</div>
+</header>
+
 <main class="dashboard">
-<section class="info-card"><h2>Datos de la persona</h2><div class="persona-resumen">
-@if (!string.IsNullOrWhiteSpace(Model.Persona.Foto)) {
-    <img class="foto-perfil" src="@Url.Content("~/resource/" + System.IO.Path.GetFileName(Model.Persona.Foto))" alt="Foto de @Model.NombreCompleto" />
-} else { <div class="foto-perfil foto-placeholder">S/F</div> }
-<dl class="dl-usuario"><dt>Nombres</dt><dd>@Model.Persona.NombresPersona</dd><dt>Apellidos</dt><dd>@Model.Persona.ApellidosPersona</dd><dt>Cédula</dt><dd>@Model.Persona.Cedula</dd><dt>Pasaporte</dt><dd>@Model.Persona.Pasaporte</dd><dt>Correo</dt><dd>@Model.Persona.Email</dd></dl>
-</div></section>
-<section class="info-card"><h2>Cuenta de usuario</h2>
-<dl class="dl-usuario"><dt>Código</dt><dd>@Model.Persona.CodigoPersona</dd><dt>Estado</dt><dd><span class="estado-badge estado-activo">@(Model.DescEstado ?? "SIN ESTADO")</span></dd><dt>Creado el</dt><dd>@(Model.FechaCrea?.ToString("dd/MM/yyyy HH:mm") ?? "No registrada")</dd></dl>
-<h3>Perfiles asignados</h3><ul class="perfil-list">
-@if (Model.Perfiles.Count == 0) { <li>Sin perfiles asignados</li> }
-@foreach (var perfil in Model.Perfiles) { <li><strong>@perfil.DescPerfil</strong> <small>@perfil.CodPerfil</small></li> }
-</ul><h3>Módulos</h3><ul class="modulo-list"><li>@Html.ActionLink("Gestión de Departamentos (Personal)", "Index", "Departamento")</li><li>@Html.ActionLink("Formulario MVC", "Index", "Encuesta")</li></ul>
-@using (Html.BeginForm("Index", "Logout", FormMethod.Post, new { @class = "form-logout" })) { @Html.AntiForgeryToken()<button class="btn-logout" type="submit">Cerrar sesión</button> }
-</section></main>
+    <section class="info-card" aria-labelledby="tituloPersona">
+        <h2 id="tituloPersona">Datos de la persona</h2>
+
+        <div class="persona-resumen">
+            @if (tieneFoto)
+            {
+                <img class="foto-perfil"
+                     src="@Url.Content("~/resource/" + System.IO.Path.GetFileName(foto))"
+                     alt="Foto de @Model.NombreCompleto" />
+            }
+            else
+            {
+                <div class="foto-perfil foto-placeholder" aria-hidden="true">S/F</div>
+            }
+
+            <dl class="dl-usuario">
+                <dt>Nombres</dt>
+                <dd>@(persona != null ? persona.NombresPersona : "")</dd>
+
+                <dt>Apellidos</dt>
+                <dd>@(persona != null ? persona.ApellidosPersona : "")</dd>
+
+                <dt>C&eacute;dula</dt>
+                <dd>@(persona != null ? persona.Cedula : "")</dd>
+
+                <dt>Pasaporte</dt>
+                <dd>@(persona != null ? persona.Pasaporte : "")</dd>
+
+                <dt>Correo</dt>
+                <dd>@(persona != null ? persona.Email : "")</dd>
+            </dl>
+        </div>
+    </section>
+
+    <section class="info-card" aria-labelledby="tituloCuenta">
+        <h2 id="tituloCuenta">Cuenta de usuario</h2>
+
+        <dl class="dl-usuario">
+            <dt>C&oacute;digo</dt>
+            <dd>@(persona != null ? persona.CodigoPersona : "")</dd>
+
+            <dt>Estado</dt>
+            <dd>
+                <span class="estado-badge @(Model.Activo ? "estado-activo" : "estado-inactivo")">
+                    @estado
+                </span>
+            </dd>
+
+            <dt>Creado el</dt>
+            <dd>@fechaCrea</dd>
+        </dl>
+
+        <h3>Perfiles asignados</h3>
+        <ul class="perfil-list">
+            @if (Model.Perfiles == null || Model.Perfiles.Count == 0)
+            {
+                <li class="sin-perfiles">Sin perfiles asignados</li>
+            }
+            else
+            {
+                foreach (var perfil in Model.Perfiles)
+                {
+                    <li>
+                        <strong>@perfil.DescPerfil</strong>
+                        <small>@perfil.CodPerfil</small>
+                    </li>
+                }
+            }
+        </ul>
+
+        <h3>M&oacute;dulos</h3>
+        <ul class="modulo-list">
+            <li>
+                @Html.ActionLink("Gestión de Departamentos (Personal)", "Index", "Departamento", null, new { @class = "enlace-modulo" })
+            </li>
+        </ul>
+
+        @using (Html.BeginForm("Index", "Logout", FormMethod.Post, new { @class = "form-logout" }))
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn-logout">Cerrar sesi&oacute;n</button>
+        }
+    </section>
+</main>

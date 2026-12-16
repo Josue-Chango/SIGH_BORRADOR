@@ -261,6 +261,9 @@
     <Content Include="Views\Encuesta\*.cshtml" />
     <Content Include="resource\*" />
     <Content Include="Content\style_JCH.css" />
+    <Content Include="Content\estilos.css" />
+    <Content Include="Scripts\login.js" />
+    <Content Include="Scripts\validaciones.js" />
     <PackageReference Include="MongoDB.Driver" Version="3.5.2" />
   </ItemGroup>
 </Project>

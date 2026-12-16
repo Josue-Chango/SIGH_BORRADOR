@@ -1,16 +1,36 @@
 @model LOGIN_CONMVC_DOTNET_MONGODB_GR02.Models.LoginFormulario
-@{ ViewBag.Title = "Inicio de sesión"; }
-<main class="login-page"><section class="login-card">
-    <div class="login-brand">SIGH</div><h1>Inicio de sesión</h1>
-    <p class="login-subtitle">Subsistema de Seguridad</p>
-    @Html.ValidationSummary(false, "", new { @class = "alerta-error", role = "alert" })
-    @using (Html.BeginForm("Index", "Login", FormMethod.Post)) {
-        @Html.AntiForgeryToken()
-        <label for="Identificacion">Usuario</label>
-        @Html.TextBoxFor(m => m.Identificacion, new { maxlength = 50, required = "required", autofocus = "autofocus", autocomplete = "username", placeholder = "Ej.: jchango" })
-        <label for="Password">Contraseña</label>
-        @Html.PasswordFor(m => m.Password, new { maxlength = 16, required = "required", autocomplete = "current-password" })
-        <button type="submit" class="btn-login">Ingresar</button>
-    }
-    <p class="login-hint">Ingresa con tu usuario o código de persona.</p>
-</section></main>
+@{
+    ViewBag.Title = "Iniciar sesión";
+}
+<main class="login-page" aria-labelledby="tituloLogin">
+    <section class="login-card">
+        <div class="login-brand">SIGH</div>
+        <h1 id="tituloLogin">Inicio de sesión</h1>
+        <p class="login-subtitle">
+            Subsistema de Seguridad &middot; Colecci&oacute;n <strong>USUARIO</strong>
+        </p>
+
+        @Html.ValidationSummary(false, "", new { @class = "alerta-error", role = "alert" })
+
+        @using (Html.BeginForm("Index", "Login", FormMethod.Post, new { onsubmit = "return validarLogin();", autocomplete = "on" }))
+        {
+            @Html.AntiForgeryToken()
+            <label for="Identificacion">Usuario</label>
+            @Html.TextBoxFor(m => m.Identificacion, new { maxlength = 50, required = "required", autofocus = "autofocus", autocomplete = "username", placeholder = "Ej.: jchango" })
+
+            <label for="Password">Contrase&ntilde;a</label>
+            @Html.PasswordFor(m => m.Password, new { maxlength = 16, required = "required", autocomplete = "current-password", placeholder = "Ingrese su contrase&ntilde;a" })
+
+            <button type="submit" class="btn-login">Ingresar</button>
+        }
+
+        <p class="login-hint">
+            El usuario se genera con la inicial del nombre y el primer
+            apellido (Ej.: JOSUE CHANGO &rarr; <strong>jchango</strong>),
+            guardado en la colecci&oacute;n <strong>LOGIN</strong> (XEUSU_LOGIN).
+        </p>
+    </section>
+</main>
+@section scripts {
+    <script src="@Url.Content("~/Scripts/login.js")" defer></script>
+}

@@ -1,8 +1,82 @@
 @model LOGIN_CONMVC_DOTNET_MONGODB_GR02.Models.DatosEncuesta
-@{ ViewBag.Title = "Resultado del formulario"; }
-<header class="encabezado"><h1 class="titulo">Formulario realizado con MVC</h1></header>
-<main class="login-card"><h2>Datos personales</h2><p>@Model.Nombre @Model.Apellido</p><h3>Lenguajes de programación</h3><ul>
-@foreach (var lenguaje in Model.ProgLeng ?? new[] { "No seleccionó lenguajes" }) { <li>@lenguaje</li> }
-</ul>
-@if (!string.IsNullOrWhiteSpace(Model.Foto) && System.IO.File.Exists(Server.MapPath("~/resource/" + Model.Foto))) { <img src="@Url.Content("~/resource/" + Model.Foto)" alt="Imagen seleccionada" style="max-width:100%" /> }
-@Html.ActionLink("Volver al formulario", "Index")</main>
+@{
+    ViewBag.Title = "Reporte de Formulario";
+}
+<div class="encabezado">
+    <div class="titulo">
+        Formulario realizado con MVC
+    </div>
+    <div class="texto">
+        Resultados finales del formulario
+    </div>
+</div>
+<div class="parent">
+    <div class="div1">
+    </div>
+    <div class="div2">
+        <table>
+            <thead>
+                <tr>
+                    <td colspan="2">Datos personales</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Nombres</td>
+                    <td>
+                        <p>@Model.Nombre</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Apellidos</td>
+                    <td>
+                        <p>@Model.Apellido</p>
+                    </td>
+                </tr>
+                <!-- Lenguajes -->
+                <tr>
+                    <th colspan="2">Lenguajes de Programación</th>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <ul>
+                            @if (Model.ProgLeng != null && Model.ProgLeng.Length > 0)
+                            {
+                                foreach (var lenguaje in Model.ProgLeng)
+                                {
+                                    <li>@lenguaje</li>
+                                }
+                            }
+                            else
+                            {
+                                <li>No seleccionó lenguajes</li>
+                            }
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <th colspan="2">Archivo</th>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        @if (!string.IsNullOrEmpty(Model.Foto) && System.IO.File.Exists(Server.MapPath("~/resource/" + Model.Foto)))
+                        {
+                            <img src="@Url.Content("~/resource/" + Model.Foto)"
+                                 alt="Imagen de perfil" style="max-width: 300px;" />
+                        }
+                        else
+                        {
+                            <span>No se seleccionó imagen</span>
+                        }
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <form action="@Url.Action("Index", "Encuesta")" method="get">
+            <input type="submit" value="Volver al formulario" />
+        </form>
+    </div>
+    <div class="div3">
+    </div>
+</div>

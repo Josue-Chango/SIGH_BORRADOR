@@ -48,6 +48,10 @@ namespace LOGIN_CONMVC_DOTNET_MONGODB_GR02.Controllers
                         return RedirectToAction("Completar");
                     }
                 }
+                catch (MongoDB.Driver.MongoAuthenticationException)
+                {
+                    ModelState.AddModelError("", "Credenciales de la base de datos incorrectas (usuario o contraseña de Atlas inválidos). Contacte al administrador.");
+                }
                 catch (Exception ex) when (ex is MongoDB.Driver.MongoException || ex is TimeoutException || ex is ArgumentException || ex is System.Configuration.ConfigurationErrorsException)
                 {
                     Trace.TraceError("Error de autenticación: {0}", ex.GetType().Name);
