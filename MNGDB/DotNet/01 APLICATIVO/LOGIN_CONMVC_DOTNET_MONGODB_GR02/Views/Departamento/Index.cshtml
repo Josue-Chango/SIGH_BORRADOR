@@ -29,8 +29,10 @@
 
             <div class="campo campo-codigo">
                 <label for="Formulario_CodigoDepart">C&oacute;digo</label>
-                @Html.TextBoxFor(m => m.Formulario.CodigoDepart, new { maxlength = 3, minlength = 3, required = "required", placeholder = "Ej.: VEN" })
-                <small class="ayuda-campo">3 caracteres (PEDEP_CODIGO es CHAR(3)).</small>
+                @Html.TextBoxFor(m => m.Formulario.CodigoDepart, new { maxlength = 3, @readonly = "readonly", placeholder = "AUTO" })
+                <small class="ayuda-campo">@(modoEdicion
+                    ? "Se generó automáticamente con las 3 primeras letras de la descripción."
+                    : "Se genera con las 3 primeras letras de la descripción; si ya existe, la tercera letra toma la siguiente letra de la palabra (ej.: PEC ocupado → PEH).")</small>
             </div>
 
             <div class="campo">
@@ -50,6 +52,23 @@
             </div>
         }
     </section>
+
+    @if (!modoEdicion)
+    {
+        <script>
+            (function () {
+                var descripcion = document.getElementById('Formulario_DescriDeparta');
+                var codigo = document.getElementById('Formulario_CodigoDepart');
+                if (!descripcion || !codigo) return;
+                function actualizar() {
+                    var limpio = descripcion.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                    codigo.value = limpio.replace(/[^a-zA-Z]/g, '').toUpperCase().substring(0, 3);
+                }
+                descripcion.addEventListener('input', actualizar);
+                actualizar();
+            })();
+        </script>
+    }
 
     <section class="crud-card" aria-labelledby="tituloListado">
         <h2 id="tituloListado">Departamentos registrados</h2>
