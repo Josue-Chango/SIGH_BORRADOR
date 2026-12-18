@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
+import java.util.Locale;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -146,8 +147,8 @@ public class DepartamentoController extends HttpServlet {
     private void guardar(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String codigo = normalizar(request.getParameter("txtCodigo"));
         String descripcion = normalizar(request.getParameter("txtDescripcion"));
+        String codigo = descripcion.substring(0, Math.min(3, descripcion.length())).toUpperCase(Locale.ROOT);
         String codigoOriginal = normalizar(request.getParameter("codigoOriginal"));
 
         Departamento formulario = new Departamento(codigo, descripcion);
@@ -156,12 +157,12 @@ public class DepartamentoController extends HttpServlet {
         // PEDEP_DESCRI VARCHAR(50), ambos obligatorios.
         if (codigo.isEmpty()) {
             devolverFormulario(request, response, formulario, codigoOriginal,
-                    "Ingrese el código del departamento.");
+                    "Ingrese la descripción del departamento.");
             return;
         }
         if (codigo.length() != 3) {
             devolverFormulario(request, response, formulario, codigoOriginal,
-                    "El código debe tener exactamente 3 caracteres (la columna PEDEP_CODIGO es CHAR(3)).");
+                    "La descripción debe tener al menos 3 caracteres para generar el código del departamento.");
             return;
         }
         if (descripcion.isEmpty()) {
@@ -176,6 +177,14 @@ public class DepartamentoController extends HttpServlet {
         }
 
         boolean esEdicion = !codigoOriginal.isEmpty();
+
+        codigo = generarCodigoDisponible(descripcion, codigoOriginal);
+        if (codigo == null) {
+            devolverFormulario(request, response, formulario, codigoOriginal,
+                    "No hay un código disponible con las letras de este departamento. Use una descripción más específica.");
+            return;
+        }
+        formulario.setCodigoDepart(codigo);
 
         if (!esEdicion) {
             if (departamentoDAO.existe(codigo)) {
@@ -202,6 +211,24 @@ public class DepartamentoController extends HttpServlet {
 
         // POST-Redirect-GET para evitar reenvíos del formulario al refrescar.
         response.sendRedirect(request.getContextPath() + "/DepartamentoController");
+    }
+
+    /**
+     * Conserva las dos primeras letras y busca una tercera letra disponible.
+     */
+    private String generarCodigoDisponible(String descripcion, String codigoOriginal) {
+        String nombre = descripcion.toUpperCase(Locale.ROOT);
+        String prefijo = nombre.substring(0, 2);
+        for (int i = 2; i < nombre.length(); i++) {
+            if (!Character.isLetter(nombre.charAt(i))) {
+                continue;
+            }
+            String candidato = prefijo + nombre.charAt(i);
+            if (candidato.equals(codigoOriginal) || !departamentoDAO.existe(candidato)) {
+                return candidato;
+            }
+        }
+        return null;
     }
 
     /**

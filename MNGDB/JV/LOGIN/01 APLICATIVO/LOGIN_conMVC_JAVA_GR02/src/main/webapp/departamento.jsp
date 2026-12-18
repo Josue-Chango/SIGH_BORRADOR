@@ -76,19 +76,19 @@
                     <div class="campo campo-codigo">
                         <label for="txtCodigo">Código</label>
                         <input type="text" id="txtCodigo" name="txtCodigo"
-                               maxlength="3" minlength="3" required
+                               maxlength="3" readonly
                                value="<%= Html.escape(codigoFormulario)%>"
                                placeholder="Ej.: VEN">
-                        <small class="ayuda-campo">3 caracteres (PEDEP_CODIGO es CHAR(3)).</small>
+                        <small class="ayuda-campo">Se genera con las dos primeras letras y la siguiente letra disponible del departamento.</small>
                     </div>
 
                     <div class="campo">
                         <label for="txtDescripcion">Descripción</label>
                         <input type="text" id="txtDescripcion" name="txtDescripcion"
-                               maxlength="50" required
+                               maxlength="50" minlength="3" required
                                value="<%= Html.escape(descriFormulario)%>"
                                placeholder="Ej.: VENTAS">
-                        <small class="ayuda-campo">Máximo 50 caracteres.</small>
+                        <small class="ayuda-campo">Entre 3 y 50 caracteres.</small>
                     </div>
 
                     <div class="form-acciones">
@@ -128,7 +128,7 @@
                                         String codigoUrl = URLEncoder.encode(codigoDep, StandardCharsets.UTF_8);
                             %>
                             <tr>
-                                <td><%= Html.escape(codigoDep)%></td>
+                                <td data-codigo-departamento="<%= Html.escape(codigoDep)%>"><%= Html.escape(codigoDep)%></td>
                                 <td><%= Html.escape(dep.getDescriDeparta())%></td>
                                 <td class="celda-acciones">
                                     <a class="btn-editar"
@@ -153,5 +153,29 @@
 
             <p class="volver-inicio"><a href="<%= ctx%>/bienvenida.jsp">&larr; Volver al inicio</a></p>
         </main>
+        <script>
+            const descripcion = document.getElementById('txtDescripcion');
+            const codigo = document.getElementById('txtCodigo');
+            const original = document.querySelector('input[name="codigoOriginal"]');
+            const ocupados = new Set(Array.from(document.querySelectorAll('[data-codigo-departamento]'),
+                celda => celda.dataset.codigoDepartamento));
+            if (original) ocupados.delete(original.value);
+            function actualizarCodigo() {
+                const nombre = descripcion.value.trim().toUpperCase();
+                codigo.value = '';
+                for (let i = 2; i < nombre.length; i++) {
+                    if (!/\p{L}/u.test(nombre[i])) continue;
+                    const candidato = nombre.slice(0, 2) + nombre[i];
+                    if (!ocupados.has(candidato)) {
+                        codigo.value = candidato;
+                        break;
+                    }
+                }
+                descripcion.setCustomValidity(nombre.length >= 3 && !codigo.value
+                    ? 'No hay un código disponible. Use una descripción más específica.' : '');
+            }
+            descripcion.addEventListener('input', actualizarCodigo);
+            actualizarCodigo();
+        </script>
     </body>
 </html>
